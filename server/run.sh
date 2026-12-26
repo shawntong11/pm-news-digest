@@ -1,6 +1,6 @@
 #!/bin/bash
 # 云服务器上由 cron 每 15 分钟调用一次；要不要生成由 digest.py --check 按美东时间判断，
-# 每一版（8、10 … 22、0 点）只生成一次。日志：/root/pm-news-digest/data/server.log
+# 每一版（8、12、16、20、0 点）只生成一次。日志：/root/pm-news-digest/data/server.log
 set -u
 cd "$(dirname "$0")/.." || exit 1
 exec 9>/tmp/pm-news-digest.lock

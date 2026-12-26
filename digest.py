@@ -37,7 +37,7 @@ OLLAMA_URL = "http://localhost:11434"
 THINK = True
 
 LOOKBACK_HOURS = 3      # 只看最近几小时发布的新闻
-# 美东时间早上 8 点到午夜，每 2 小时一版（8、10 … 22、0 点），共 9 版。
+# 美东时间早上 8 点到午夜，每 4 小时一版（8、12、16、20、0 点），共 5 版。
 # launchd 每小时唤醒一次；某一版因为电脑休眠错过了，下一次唤醒时补上。
 
 
@@ -45,7 +45,7 @@ def current_slot(now_et):
     """返回当前应该生成的那一版的标识，例如 '2026-11-11 10'；不在生成时段返回 None。"""
     h = now_et.hour
     if 8 <= h <= 23:
-        return f"{now_et:%Y-%m-%d} {h - h % 2:02d}"
+        return f"{now_et:%Y-%m-%d} {h - h % 4:02d}"
     if h <= 1:  # 午夜那一版，凌晨 1 点前还可以补
         return f"{now_et - timedelta(hours=h + 1):%Y-%m-%d} 24"
     return None

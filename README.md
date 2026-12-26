@@ -1,6 +1,6 @@
 # 每日金融简报
 
-每 2 小时抓一次美国政治、国际、中国、科技、加密货币和金融新闻，加上行情和日程，交给 **Claude Haiku 5.5** 写中文摘要。按量付费，每天 9 版，大约每月 2 美元。
+每 4 小时抓一次美国政治、国际、中国、科技、加密货币和金融新闻，加上行情和日程，交给 **Claude Haiku 5.5** 写中文摘要。按量付费，每天 5 版，大约每月 1 美元。
 
 ## 每版内容
 
@@ -35,7 +35,7 @@ cd /Users/shawntong/pm_bot_us/news_digest
 
 在 DigitalOcean 服务器 `162.243.30.99` 上运行，代码在 `/root/pm-news-digest`：
 
-- cron 每 15 分钟调用 `server/run.sh`，由 `digest.py --check` 按美东时间判断这次要不要生成；每一版（8、10 … 22、0 点）只生成一次
+- cron 每 15 分钟调用 `server/run.sh`，由 `digest.py --check` 按美东时间判断这次要不要生成；每一版（8、12、16、20、0 点）只生成一次
 - 生成前先同步事件日历到 `events/calendar.db`，生成后把 `data/` 提交并推送回 GitHub，在 GitHub 网页或手机 App 里打开 `data/latest.md` 就能看
 - 推送用服务器上的专用部署密钥 `/root/.ssh/pm_digest_deploy`，只对这个仓库有写权限
 - API 密钥在服务器的 `/root/pm-news-digest/.env`
@@ -53,7 +53,7 @@ cp com.pmbot.newsdigest.plist ~/Library/LaunchAgents/
 launchctl load ~/Library/LaunchAgents/com.pmbot.newsdigest.plist
 ```
 
-launchd 每小时第 5 分钟唤醒一次，但只在美东时间 8、10、12、14、16、18、20、22、0 点生成（每天 9 版），其他时间直接跳过。某一版因为电脑休眠错过了，醒来后的下一个整点会补上；每版都会回看到上一版之后的全部新闻，夜间新闻不会漏。不在时段内也想生成，可以加 `--force`。日志写在 `data/run.log`。停止：
+launchd 每小时第 5 分钟唤醒一次，但只在美东时间 8、12、16、20、0 点生成（每天 5 版），其他时间直接跳过。某一版因为电脑休眠错过了，醒来后的下一个整点会补上；每版都会回看到上一版之后的全部新闻，夜间新闻不会漏。不在时段内也想生成，可以加 `--force`。日志写在 `data/run.log`。停止：
 
 ```bash
 launchctl unload ~/Library/LaunchAgents/com.pmbot.newsdigest.plist
